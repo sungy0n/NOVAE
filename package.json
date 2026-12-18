@@ -1,0 +1,13 @@
+{
+  "name": "novae",
+  "version": "1.0.0",
+  "description": "NOVAE Buds One — Global Launch Page",
+  "scripts": {
+    "sass": "sass src/scss/main.scss dist/css/main.css --style=compressed",
+    "sass:watch": "sass --watch src/scss/main.scss dist/css/main.css",
+    "sass:dev": "sass src/scss/main.scss dist/css/main.css"
+  },
+  "devDependencies": {
+    "sass": "^1.70.0"
+  }
+}

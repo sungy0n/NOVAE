@@ -1,0 +1,26 @@
+// ================================================================
+// main.scss — SCSS 진입점
+// 순서: 토큰 → 유틸 → 베이스 → 컴포넌트 → 섹션
+// ================================================================
+
+// 기반
+@use 'tokens';
+@use 'mixins';
+@use 'reset';
+@use 'base';
+
+// 컴포넌트
+@use 'components/button';
+@use 'components/feature-card';
+@use 'components/spec-table';
+@use 'components/color-swatch';
+@use 'components/lang-switcher';
+
+// 섹션
+@use 'sections/header';
+@use 'sections/hero';
+@use 'sections/features';
+@use 'sections/specs';
+@use 'sections/colors';
+@use 'sections/cta';
+@use 'sections/footer';

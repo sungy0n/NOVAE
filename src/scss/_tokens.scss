@@ -1,0 +1,96 @@
+// ================================================================
+// 디자인 토큰 — 여기 값만 교체하면 전체 디자인에 반영됩니다.
+// Figma에서 확정된 색상 값으로 $color-brand 등을 바꿔 사용하세요.
+// ================================================================
+
+// ── Colors · Brand ──────────────────────────────────────────────
+$color-brand:          #7B5CF0;             // 메인 보라 (Figma 값으로 교체)
+$color-brand-hover:    #6A4DD8;
+$color-brand-glow:     rgba(123, 92, 240, 0.22);
+
+// ── Colors · Background ─────────────────────────────────────────
+$color-bg:             #080810;             // 페이지 배경
+$color-surface:        #111120;             // 카드·짝수 섹션 배경
+$color-surface-raised: #1C1C30;             // 헤더·호버 상태
+
+// ── Colors · Text ───────────────────────────────────────────────
+$color-text:           #FFFFFF;
+$color-text-muted:     rgba(255, 255, 255, 0.55);
+$color-text-on-brand:  #FFFFFF;
+
+// ── Colors · Border ─────────────────────────────────────────────
+$color-border:         rgba(255, 255, 255, 0.08);
+$color-border-active:  rgba(255, 255, 255, 0.22);
+
+// ── Colors · Product Swatches ───────────────────────────────────
+$swatch-midnight: #0D0D0D;
+$swatch-pearl:    #EDEAE3;
+$swatch-sage:     #7FA88A;
+
+// ── Spacing (4px grid) ──────────────────────────────────────────
+$sp-1:  0.25rem;   //  4px
+$sp-2:  0.5rem;    //  8px
+$sp-3:  0.75rem;   // 12px
+$sp-4:  1rem;      // 16px
+$sp-5:  1.25rem;   // 20px
+$sp-6:  1.5rem;    // 24px
+$sp-8:  2rem;      // 32px
+$sp-10: 2.5rem;    // 40px
+$sp-12: 3rem;      // 48px
+$sp-16: 4rem;      // 64px
+$sp-20: 5rem;      // 80px
+$sp-24: 6rem;      // 96px
+
+// ── Typography · Family ─────────────────────────────────────────
+$font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif;
+
+// ── Typography · Weight ─────────────────────────────────────────
+$fw-regular:  400;
+$fw-medium:   500;
+$fw-semibold: 600;
+$fw-bold:     700;
+$fw-black:    900;
+
+// ── Typography · Size ───────────────────────────────────────────
+$fs-xs:   0.75rem;    // 12px
+$fs-sm:   0.875rem;   // 14px
+$fs-base: 1rem;       // 16px
+$fs-lg:   1.125rem;   // 18px
+$fs-xl:   1.25rem;    // 20px
+$fs-2xl:  1.5rem;     // 24px
+$fs-3xl:  1.875rem;   // 30px
+$fs-4xl:  2.25rem;    // 36px
+$fs-5xl:  3rem;       // 48px
+$fs-6xl:  3.75rem;    // 60px
+
+// ── Typography · Line Height ────────────────────────────────────
+$lh-tight:   1.2;
+$lh-normal:  1.5;
+$lh-relaxed: 1.75;
+
+// ── Border Radius ───────────────────────────────────────────────
+$radius-sm:   0.25rem;    //  4px
+$radius-md:   0.5rem;     //  8px
+$radius-lg:   0.75rem;    // 12px
+$radius-xl:   1rem;       // 16px
+$radius-2xl:  1.5rem;     // 24px
+$radius-full: 9999px;
+
+// ── Shadows ─────────────────────────────────────────────────────
+$shadow-sm:    0 1px 3px  rgba(0, 0, 0, 0.4);
+$shadow-md:    0 4px 16px rgba(0, 0, 0, 0.5);
+$shadow-lg:    0 8px 40px rgba(0, 0, 0, 0.6);
+$shadow-brand: 0 0 32px   rgba(123, 92, 240, 0.35);
+
+// ── Transitions ─────────────────────────────────────────────────
+$transition-fast: 150ms ease;
+$transition-base: 250ms ease;
+$transition-slow: 400ms ease;
+
+// ── Breakpoints ─────────────────────────────────────────────────
+$bp-md: 768px;
+$bp-lg: 1280px;
+
+// ── Layout ──────────────────────────────────────────────────────
+$container-max:     1200px;
+$container-padding: $sp-6;

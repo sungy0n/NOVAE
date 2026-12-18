@@ -1,0 +1,46 @@
+@use '../tokens' as *;
+
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-4;
+  padding: $sp-8;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-2xl;
+  transition:
+    border-color $transition-base,
+    transform $transition-base;
+
+  &:hover {
+    border-color: $color-brand;
+    transform: translateY(-2px);
+  }
+
+  &__icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    background: $color-surface-raised;
+    border-radius: $radius-lg;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    font-size: $fs-xl;
+    font-weight: $fw-semibold;
+    line-height: $lh-tight;
+    // 독일어·긴 단어 대응: 카드 너비를 유지하면서 줄바꿈
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  &__desc {
+    font-size: $fs-base;
+    color: $color-text-muted;
+    line-height: $lh-relaxed;
+  }
+}

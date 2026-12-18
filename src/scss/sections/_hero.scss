@@ -1,0 +1,89 @@
+@use '../tokens' as *;
+@use '../mixins' as *;
+
+.hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-block: $sp-20;
+  overflow: hidden;
+  position: relative;
+
+  // 배경 보라 글로우 (장식용, aria-hidden 불필요 — 순수 CSS pseudo)
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 10%;
+    inset-inline-end: -8%;
+    width: 60vw;
+    height: 60vw;
+    max-width: 640px;
+    max-height: 640px;
+    background: radial-gradient(circle, $color-brand-glow 0%, transparent 70%);
+    border-radius: $radius-full;
+    pointer-events: none;
+  }
+
+  &__container {
+    @include container;
+    display: flex;
+    flex-direction: column;
+    gap: $sp-16;
+    position: relative;
+    z-index: 1;
+
+    @include lg {
+      flex-direction: row;
+      align-items: center;
+      gap: $sp-12;
+    }
+  }
+
+  &__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: $sp-6;
+  }
+
+  &__eyebrow {
+    font-size: $fs-sm;
+    font-weight: $fw-semibold;
+    color: $color-brand;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  &__title {
+    font-size: $fs-4xl;
+    font-weight: $fw-black;
+    line-height: $lh-tight;
+    letter-spacing: -0.03em;
+    overflow-wrap: break-word;
+    hyphens: auto;
+
+    @include md { font-size: $fs-5xl; }
+    @include lg { font-size: $fs-6xl; }
+  }
+
+  &__subtitle {
+    font-size: $fs-lg;
+    color: $color-text-muted;
+    line-height: $lh-relaxed;
+    max-width: 48ch;
+  }
+
+  &__visual {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__image {
+    width: 100%;
+    max-width: 420px;
+
+    @include lg { max-width: 560px; }
+  }
+}

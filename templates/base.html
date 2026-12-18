@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ dir }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{{ t.meta_description }}">
+  <meta name="theme-color" content="#080810">
+  <title>{{ t.meta_title }}</title>
+  <!--
+    Inter 웹폰트 (한국어는 Noto Sans KR로 폴백)
+    아랍어(ar)는 브라우저 시스템 폰트가 처리 — 추후 Noto Sans Arabic 추가 가능
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ css_path }}">
+</head>
+<body>
+  {% block body %}{% endblock %}
+  <script src="{{ js_path }}"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+@use '../tokens' as *;
+@use '../mixins' as *;
+
+.features {
+  padding-block: $sp-24;
+  background-color: $color-surface;
+
+  &__container {
+    @include container;
+  }
+
+  &__grid {
+    margin-block-start: $sp-12;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $sp-6;
+
+    @include md {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}

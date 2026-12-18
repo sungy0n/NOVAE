@@ -1,0 +1,55 @@
+@use '../tokens' as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $sp-2;
+  padding-block: $sp-3;
+  padding-inline: $sp-6;
+  font-size: $fs-base;
+  font-weight: $fw-semibold;
+  line-height: 1;
+  border-radius: $radius-full;
+  transition:
+    background-color $transition-base,
+    box-shadow $transition-base,
+    transform $transition-fast;
+
+  // 독일어처럼 긴 텍스트도 버튼이 깨지지 않도록
+  overflow-wrap: break-word;
+  hyphens: auto;
+  min-width: 0;
+
+  &:hover  { transform: translateY(-1px); }
+  &:active { transform: translateY(0); }
+
+  // ── Variants ──────────────────────────────────────────────────
+  &--primary {
+    background-color: $color-brand;
+    color: $color-text-on-brand;
+
+    &:hover {
+      background-color: $color-brand-hover;
+      box-shadow: $shadow-brand;
+    }
+  }
+
+  &--ghost {
+    background-color: transparent;
+    color: $color-text;
+    border: 1px solid $color-border-active;
+
+    &:hover {
+      background-color: $color-surface-raised;
+      border-color: $color-brand;
+    }
+  }
+
+  // ── Sizes ─────────────────────────────────────────────────────
+  &--large {
+    padding-block: $sp-4;
+    padding-inline: $sp-10;
+    font-size: $fs-lg;
+  }
+}

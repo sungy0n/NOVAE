@@ -1,0 +1,35 @@
+@use '../tokens' as *;
+
+.color-swatch {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: $radius-full;
+  // --swatch-color는 Jinja2 템플릿에서 인라인 스타일로 주입
+  background-color: var(--swatch-color);
+  border: 2px solid transparent;
+  transition:
+    transform $transition-base,
+    border-color $transition-base,
+    box-shadow $transition-base;
+
+  &:hover {
+    transform: scale(1.12);
+  }
+
+  // 선택된 상태 (JS가 aria-checked="true"로 토글)
+  &[aria-checked='true'] {
+    border-color: $color-brand;
+    // 이중 링: 안쪽 간격(배경색)과 바깥쪽 보라 테두리
+    box-shadow: 0 0 0 2px $color-bg, 0 0 0 4px $color-brand;
+  }
+
+  // 밝은 Pearl 색상은 테두리로 경계를 보여줌
+  &[data-light='true'] {
+    border-color: $color-border-active;
+
+    &[aria-checked='true'] {
+      border-color: $color-brand;
+    }
+  }
+}

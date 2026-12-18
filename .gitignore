@@ -1,0 +1,12 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/css/
+dist/js/
+dist/assets/
+dist/*/
+*.xlsx
+!data/translations.xlsx
+.DS_Store

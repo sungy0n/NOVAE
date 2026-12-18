@@ -1,0 +1,43 @@
+@use '../tokens' as *;
+
+.header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 100;
+  // 스크롤 시 배경 흐림 처리
+  background-color: rgba(8, 8, 16, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-block-end: 1px solid $color-border;
+}
+
+.nav {
+  &__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: $container-max;
+    margin-inline: auto;
+    padding-inline: $container-padding;
+    padding-block: $sp-4;
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: $sp-2;
+    font-size: $fs-xl;
+    font-weight: $fw-black;
+    letter-spacing: -0.04em;
+    color: $color-text;
+    transition: color $transition-fast;
+
+    &:hover { color: $color-brand; }
+  }
+
+  &__logo-icon {
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+  }
+}

@@ -1,0 +1,64 @@
+@use '../tokens' as *;
+@use '../mixins' as *;
+
+.cta {
+  padding-block: $sp-24;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  // 중앙 글로우 장식
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    transform: translate(-50%, -50%);
+    width: 70vw;
+    height: 70vw;
+    max-width: 800px;
+    max-height: 800px;
+    background: radial-gradient(circle, $color-brand-glow 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  &__container {
+    @include container;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $sp-6;
+    position: relative;
+    z-index: 1;
+  }
+
+  &__eyebrow {
+    font-size: $fs-sm;
+    font-weight: $fw-semibold;
+    color: $color-brand;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  &__title {
+    font-size: $fs-3xl;
+    font-weight: $fw-bold;
+    line-height: $lh-tight;
+    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
+    max-width: 22ch;
+
+    @include md { font-size: $fs-5xl; }
+  }
+
+  &__price {
+    font-size: $fs-2xl;
+    font-weight: $fw-bold;
+    color: $color-brand;
+  }
+
+  &__note {
+    font-size: $fs-sm;
+    color: $color-text-muted;
+  }
+}

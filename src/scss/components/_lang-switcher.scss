@@ -1,0 +1,38 @@
+@use '../tokens' as *;
+
+.lang-switcher {
+  display: flex;
+  gap: $sp-1;
+  align-items: center;
+  flex-wrap: wrap;    // 좁은 화면에서 줄바꿈 허용
+
+  &__btn {
+    padding-block: $sp-1;
+    padding-inline: $sp-3;
+    font-size: $fs-xs;
+    font-weight: $fw-semibold;
+    color: $color-text-muted;
+    border: 1px solid transparent;
+    border-radius: $radius-md;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition:
+      color $transition-fast,
+      border-color $transition-fast,
+      background-color $transition-fast;
+
+    &:hover {
+      color: $color-text;
+      background-color: $color-surface-raised;
+    }
+
+    // 현재 언어
+    &--active {
+      color: $color-text;
+      border-color: $color-border-active;
+      background-color: $color-surface;
+      cursor: default;
+      pointer-events: none;
+    }
+  }
+}

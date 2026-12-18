@@ -1,0 +1,51 @@
+@use '../tokens' as *;
+
+// 좁은 화면에서 가로 스크롤 허용
+.spec-table-wrapper {
+  overflow-x: auto;
+  border-radius: $radius-xl;
+  border: 1px solid $color-border;
+
+  // 키보드로 스크롤 가능하도록 포커스 스타일
+  &:focus-visible {
+    outline: 2px solid $color-brand;
+    outline-offset: 2px;
+  }
+}
+
+.spec-table {
+  width: 100%;
+  min-width: 400px;   // 가로 스크롤이 발생하는 하한선
+
+  &__row {
+    border-block-end: 1px solid $color-border;
+
+    &:last-child {
+      border-block-end: none;
+    }
+
+    &:hover {
+      background-color: $color-surface-raised;
+    }
+  }
+
+  &__label {
+    padding-block: $sp-5;
+    padding-inline: $sp-6;
+    font-size: $fs-sm;
+    font-weight: $fw-semibold;
+    color: $color-text-muted;
+    text-align: start;      // RTL(아랍어)에서 자동으로 오른쪽 정렬
+    white-space: nowrap;
+    width: 40%;
+  }
+
+  &__value {
+    padding-block: $sp-5;
+    padding-inline: $sp-6;
+    font-size: $fs-base;
+    color: $color-text;
+    text-align: start;
+    overflow-wrap: break-word;
+  }
+}

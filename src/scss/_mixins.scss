@@ -1,0 +1,30 @@
+@use 'tokens' as *;
+
+// 반응형 미디어 쿼리 단축 믹스인
+@mixin md {
+  @media (min-width: $bp-md) { @content; }
+}
+
+@mixin lg {
+  @media (min-width: $bp-lg) { @content; }
+}
+
+// 가운데 정렬 컨테이너
+@mixin container {
+  width: 100%;
+  max-width: $container-max;
+  margin-inline: auto;
+  padding-inline: $container-padding;
+}
+
+// 스크린 리더 전용 텍스트 (시각적으로 숨기되 접근성 트리에는 유지)
+@mixin sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

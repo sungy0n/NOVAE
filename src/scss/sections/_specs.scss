@@ -1,0 +1,16 @@
+@use '../tokens' as *;
+@use '../mixins' as *;
+
+.specs {
+  padding-block: $sp-24;
+
+  &__container {
+    @include container;
+  }
+
+  // 테이블 래퍼는 섹션 안에서 배경색과 여백을 적용
+  .spec-table-wrapper {
+    margin-block-start: $sp-12;
+    background-color: $color-surface;
+  }
+}

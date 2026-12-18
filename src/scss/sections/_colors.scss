@@ -1,0 +1,30 @@
+@use '../tokens' as *;
+@use '../mixins' as *;
+
+.colors {
+  padding-block: $sp-24;
+  background-color: $color-surface;
+
+  &__container {
+    @include container;
+  }
+
+  &__list {
+    margin-block-start: $sp-6;
+    display: flex;
+    gap: $sp-4;
+    flex-wrap: wrap;
+  }
+}
+
+// 현재 선택된 색상 이름 표시 (aria-live 영역)
+.color-status {
+  margin-block-start: $sp-4;
+  font-size: $fs-sm;
+  color: $color-text-muted;
+
+  #color-name {
+    color: $color-text;
+    font-weight: $fw-semibold;
+  }
+}

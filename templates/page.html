@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+{% block body %}
+
+{#
+  Python generate.py가 이 템플릿에 주입하는 컨텍스트:
+    lang      : 'ko' | 'en' | 'de' | 'ar'
+    dir       : 'ltr' | 'rtl'
+    css_path  : '../css/main.css'
+    js_path   : '../js/main.js'
+    img_path  : '../assets/images/'
+    locales   : [{ code, href, label }, ...]
+    t         : { key: 번역문, ... }  ← translations.xlsx에서 읽어온 딕셔너리
+#}
+
+{# ── 구조 데이터 — 텍스트는 모두 t.*에서 참조 ──────────────────── #}
+
+{% set features = [
+  { 'icon': t.feature1_icon, 'title': t.feature1_title, 'desc': t.feature1_desc },
+  { 'icon': t.feature2_icon, 'title': t.feature2_title, 'desc': t.feature2_desc },
+  { 'icon': t.feature3_icon, 'title': t.feature3_title, 'desc': t.feature3_desc },
+] %}
+
+{% set specs = [
+  { 'label': t.spec_driver_label,  'value': t.spec_driver_value  },
+  { 'label': t.spec_freq_label,    'value': t.spec_freq_value    },
+  { 'label': t.spec_bt_label,      'value': t.spec_bt_value      },
+  { 'label': t.spec_charge_label,  'value': t.spec_charge_value  },
+  { 'label': t.spec_water_label,   'value': t.spec_water_value   },
+  { 'label': t.spec_weight_label,  'value': t.spec_weight_value  },
+] %}
+
+{# hex는 언어와 무관한 색상 고유값이므로 하드코딩, 이름만 번역 처리 #}
+{% set colors = [
+  { 'label': t.color_midnight, 'hex': '#0D0D0D', 'light': false },
+  { 'label': t.color_pearl,    'hex': '#EDEAE3', 'light': true  },
+  { 'label': t.color_sage,     'hex': '#7FA88A', 'light': false },
+] %}
+
+{# ── 스킵 내비게이션 ─────────────────────────────────────────────── #}
+<a class="skip-link" href="#main-content">{{ t.skip_link }}</a>
+
+{# ── Header ─────────────────────────────────────────────────────── #}
+<header class="header" role="banner">
+  <nav class="nav" aria-label="{{ t.nav_aria_label }}">
+    <div class="nav__container">
+
+      <a class="nav__logo" href="#" aria-label="{{ t.nav_logo_aria }}">
+        <img class="nav__logo-icon"
+             src="{{ img_path }}logo.svg"
+             alt=""
+             width="32" height="32"
+             aria-hidden="true">
+        NOVAE
+      </a>
+
+      <div class="lang-switcher"
+           role="navigation"
+           aria-label="{{ t.lang_switcher_aria }}">
+        {% for locale in locales %}
+        <a class="lang-switcher__btn{% if locale.code == lang %} lang-switcher__btn--active{% endif %}"
+           href="{{ locale.href }}"
+           hreflang="{{ locale.code }}"
+           aria-label="{{ locale.label }}"
+           {% if locale.code == lang %}aria-current="page"{% endif %}>
+          {{ locale.code | upper }}
+        </a>
+        {% endfor %}
+      </div>
+
+    </div>
+  </nav>
+</header>
+
+{# ── Main ────────────────────────────────────────────────────────── #}
+<main id="main-content">
+
+  {# ── 1. Hero ──────────────────────────────────────────────────── #}
+  <section id="hero" class="hero" aria-labelledby="hero-heading">
+    <div class="hero__container">
+
+      <div class="hero__content">
+        <p class="hero__eyebrow">{{ t.hero_eyebrow }}</p>
+        <h1 id="hero-heading" class="hero__title">{{ t.hero_title }}</h1>
+        <p class="hero__subtitle">{{ t.hero_subtitle }}</p>
+        <a class="btn btn--primary btn--large" href="#cta">{{ t.hero_cta }}</a>
+      </div>
+
+      <div class="hero__visual">
+        <img class="hero__image"
+             src="{{ img_path }}product-hero.svg"
+             alt="{{ t.hero_img_alt }}"
+             width="560" height="560">
+      </div>
+
+    </div>
+  </section>
+
+  {# ── 2. Features ──────────────────────────────────────────────── #}
+  <section id="features" class="features" aria-labelledby="features-heading">
+    <div class="features__container">
+      <h2 id="features-heading" class="section-title">{{ t.features_heading }}</h2>
+      <p class="section-subtitle">{{ t.features_subheading }}</p>
+
+      <ul class="features__grid" role="list">
+        {% for feature in features %}
+        <li class="feature-card">
+          <div class="feature-card__icon" aria-hidden="true">{{ feature.icon }}</div>
+          <h3 class="feature-card__title">{{ feature.title }}</h3>
+          <p class="feature-card__desc">{{ feature.desc }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  {# ── 3. Specs ─────────────────────────────────────────────────── #}
+  <section id="specs" class="specs" aria-labelledby="specs-heading">
+    <div class="specs__container">
+      <h2 id="specs-heading" class="section-title">{{ t.specs_heading }}</h2>
+
+      {# tabindex="0" — 키보드로 테이블 영역 스크롤 가능 #}
+      <div class="spec-table-wrapper"
+           role="region"
+           aria-label="{{ t.specs_heading }}"
+           tabindex="0">
+        <table class="spec-table">
+          <caption class="sr-only">{{ t.specs_caption }}</caption>
+          <tbody>
+            {% for spec in specs %}
+            <tr class="spec-table__row">
+              <th scope="row" class="spec-table__label">{{ spec.label }}</th>
+              <td class="spec-table__value">{{ spec.value }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  {# ── 4. Colors ────────────────────────────────────────────────── #}
+  <section id="colors" class="colors" aria-labelledby="colors-heading">
+    <div class="colors__container">
+      <h2 id="colors-heading" class="section-title">{{ t.colors_heading }}</h2>
+
+      {# aria-live="polite" — 색상 선택 시 스크린 리더에 이름 읽어줌 #}
+      <p id="color-status" class="color-status"
+         aria-live="polite" aria-atomic="true">
+        {{ t.colors_selected_prefix }}<span id="color-name">{{ colors[0].label }}</span>
+      </p>
+
+      <ul class="colors__list"
+          role="radiogroup"
+          aria-labelledby="colors-heading">
+        {% for color in colors %}
+        <li>
+          <button class="color-swatch{% if loop.first %} color-swatch--selected{% endif %}"
+                  role="radio"
+                  aria-checked="{{ 'true' if loop.first else 'false' }}"
+                  aria-label="{{ color.label }}"
+                  data-color-name="{{ color.label }}"
+                  {% if color.light %}data-light="true"{% endif %}
+                  style="--swatch-color: {{ color.hex }};">
+            <span class="sr-only">{{ color.label }}</span>
+          </button>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  {# ── 5. CTA ───────────────────────────────────────────────────── #}
+  <section id="cta" class="cta" aria-labelledby="cta-heading">
+    <div class="cta__container">
+      <p class="cta__eyebrow">{{ t.cta_eyebrow }}</p>
+      <h2 id="cta-heading" class="cta__title">{{ t.cta_title }}</h2>
+      <p class="cta__price">{{ t.cta_price }}</p>
+      <a class="btn btn--primary btn--large" href="#">{{ t.cta_button }}</a>
+      <p class="cta__note">{{ t.cta_note }}</p>
+    </div>
+  </section>
+
+</main>
+
+{# ── Footer ──────────────────────────────────────────────────────── #}
+<footer class="footer" role="contentinfo">
+  <div class="footer__container">
+    <p class="footer__brand">NOVAE</p>
+    <p class="footer__legal">{{ t.footer_legal }}</p>
+    <p class="footer__copy">{{ t.footer_copyright }}</p>
+  </div>
+</footer>
+
+{% endblock %}
