@@ -29,12 +29,6 @@
   { 'label': t.spec_weight_label,  'value': t.spec_weight_value  },
 ] %}
 
-{# hex는 언어와 무관한 색상 고유값이므로 하드코딩, 이름만 번역 처리 #}
-{% set colors = [
-  { 'label': t.color_midnight, 'hex': '#0D0D0D', 'light': false },
-  { 'label': t.color_pearl,    'hex': '#EDEAE3', 'light': true  },
-  { 'label': t.color_sage,     'hex': '#7FA88A', 'light': false },
-] %}
 
 {# ── 스킵 내비게이션 ─────────────────────────────────────────────── #}
 <a class="skip-link" href="#main-content">{{ t.skip_link }}</a>
@@ -138,47 +132,6 @@
     </div>
   </section>
 
-  {# ── 4. Colors ────────────────────────────────────────────────── #}
-  <section id="colors" class="colors" aria-labelledby="colors-heading">
-    <div class="colors__container">
-      <h2 id="colors-heading" class="section-title">{{ t.colors_heading }}</h2>
-
-      {# aria-live="polite" — 색상 선택 시 스크린 리더에 이름 읽어줌 #}
-      <p id="color-status" class="color-status"
-         aria-live="polite" aria-atomic="true">
-        {{ t.colors_selected_prefix }}<span id="color-name">{{ colors[0].label }}</span>
-      </p>
-
-      <ul class="colors__list"
-          role="radiogroup"
-          aria-labelledby="colors-heading">
-        {% for color in colors %}
-        <li>
-          <button class="color-swatch{% if loop.first %} color-swatch--selected{% endif %}"
-                  role="radio"
-                  aria-checked="{{ 'true' if loop.first else 'false' }}"
-                  aria-label="{{ color.label }}"
-                  data-color-name="{{ color.label }}"
-                  {% if color.light %}data-light="true"{% endif %}
-                  style="--swatch-color: {{ color.hex }};">
-            <span class="sr-only">{{ color.label }}</span>
-          </button>
-        </li>
-        {% endfor %}
-      </ul>
-    </div>
-  </section>
-
-  {# ── 5. CTA ───────────────────────────────────────────────────── #}
-  <section id="cta" class="cta" aria-labelledby="cta-heading">
-    <div class="cta__container">
-      <p class="cta__eyebrow">{{ t.cta_eyebrow }}</p>
-      <h2 id="cta-heading" class="cta__title">{{ t.cta_title }}</h2>
-      <p class="cta__price">{{ t.cta_price }}</p>
-      <a class="btn btn--primary btn--large" href="#">{{ t.cta_button }}</a>
-      <p class="cta__note">{{ t.cta_note }}</p>
-    </div>
-  </section>
 
 </main>
 
