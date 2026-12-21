@@ -10,3 +10,4 @@ dist/*/
 *.xlsx
 !data/translations.xlsx
 .DS_Store
+qa/result.json
