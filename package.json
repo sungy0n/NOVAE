@@ -8,6 +8,6 @@
     "sass:dev": "sass src/scss/main.scss dist/css/main.css"
   },
   "devDependencies": {
-    "sass": "^1.70.0"
+    "sass": "^1.69.5"
   }
 }
