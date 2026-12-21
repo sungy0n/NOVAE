@@ -47,20 +47,23 @@
         NOVAE
       </a>
 
-      <div class="lang-switcher"
-           role="navigation"
-           aria-label="{{ t.lang_switcher_aria }}">
-        {% for locale in locales %}
-        <a class="lang-switcher__btn{% if locale.code == lang %} lang-switcher__btn--active{% endif %}"
-           href="{{ locale.href }}"
-           hreflang="{{ locale.code }}"
-           aria-label="{{ locale.label }}"
-           {% if locale.code == lang %}aria-current="page"{% endif %}>
-          {{ locale.code | upper }}
-        </a>
-        {% endfor %}
+      <div class="lang-switcher">
+        <button aria-expanded="false" aria-controls="lang-menu" id="lang-toggle" class="lang-switcher__toggle">
+          ☰
+        </button>
+        <ul id="lang-menu" class="lang-switcher__menu">
+          {% for locale in locales %}
+          <li>
+            <a class="lang-switcher__btn{% if locale.code == lang %} lang-switcher__btn--active{% endif %}"
+              href="{{ locale.href }}"
+              hreflang="{{ locale.code }}"
+              {% if locale.code == lang %}aria-current="page"{% endif %}>
+              {{ locale.code | upper }}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
       </div>
-
     </div>
   </nav>
 </header>
@@ -114,8 +117,6 @@
 
       {# tabindex="0" — 키보드로 테이블 영역 스크롤 가능 #}
       <div class="spec-table-wrapper"
-           role="region"
-           aria-label="{{ t.specs_heading }}"
            tabindex="0">
         <table class="spec-table">
           <caption class="sr-only">{{ t.specs_caption }}</caption>
