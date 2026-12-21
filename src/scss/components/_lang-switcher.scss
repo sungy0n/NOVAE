@@ -1,6 +1,7 @@
 @use '../tokens' as *;
 
 .lang-switcher {
+  position: relative;
   display: flex;
   gap: $sp-1;
   align-items: center;
@@ -33,6 +34,37 @@
       background-color: $color-surface;
       cursor: default;
       pointer-events: none;
+    }
+  }
+
+  &__toggle{
+    display: block;
+    color: $color-text-muted;
+
+    @media (min-width: 768px){
+      display: none;
+    }
+  }
+
+  &__menu{
+    display: none;
+
+    .lang-switcher.is-open & {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      list-style: none;
+      position: absolute;
+      top: 28px;
+      right: 0px;
+      background-color: $color-surface;
+      padding: $sp-1;
+    }
+    
+    @media (min-width: 768px){
+      display: flex;
+      gap: 4px;
+      list-style: none;
     }
   }
 }
